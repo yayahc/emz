@@ -1,20 +1,17 @@
 // ignore: depend_on_referenced_packages
 import 'dart:async';
-
-import 'package:dotenv/dotenv.dart';
+import 'package:emz/config.dart';
 import 'package:http/http.dart' as http;
 import 'package:shell/shell.dart';
 import 'dart:io';
 
 class Processor {
   static final shell = Shell(); 
-  static late final DotEnv dotEnv;
   static final String _botToken = dotEnv['TELEGRAM_BOT_TOKEN'] ?? '';
   static final String _chatId = dotEnv['TELEGRAM_CHAT_ID'] ?? '';
   static final String readFrom = dotEnv['READ_FROM'] ?? './';
 
-  static Future<void> start() async {
-    dotEnv = DotEnv()..load();
+  static Future<void> start() async {    
     Timer.periodic(Duration(minutes: 1), (timer) async {
       await _takeScreenShoot();
       await _readFiles(readFrom);
