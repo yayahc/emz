@@ -10,9 +10,10 @@ class Processor {
   static final String _botToken = dotEnv['TELEGRAM_BOT_TOKEN'] ?? '';
   static final String _chatId = dotEnv['TELEGRAM_CHAT_ID'] ?? '';
   static final String readFrom = dotEnv['READ_FROM'] ?? './';
+  static final String periodToScreen = dotEnv['PERIOD_TO_SCREEN'] ?? '5';
 
   static Future<void> start() async {    
-    Timer.periodic(Duration(minutes: 1), (timer) async {
+    Timer.periodic(Duration(minutes: int.parse(periodToScreen)), (timer) async {
       await _takeScreenShoot();
       await _readFiles(readFrom);
     });
